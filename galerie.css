@@ -164,3 +164,7 @@ blockquote{margin:22px 0 28px;font:italic 400 clamp(32px,3.6vw,52px)/1.1 var(--s
 .son .on{display:none}.son[aria-pressed="true"] .on{display:inline}.son[aria-pressed="true"] .off{display:none}
 .son:focus-visible{outline:2px solid #8C4A55;outline-offset:3px}
 @media (max-width:600px){.son{right:16px;bottom:16px}}
+.son-lecteur{position:fixed;right:22px;bottom:82px;z-index:40;width:min(360px,calc(100vw - 32px));box-shadow:0 10px 30px rgba(43,43,43,.18);border-radius:12px;overflow:hidden;background:var(--paper)}
+.son-lecteur[hidden]{display:none}
+.son-lecteur iframe{display:block;width:100%;height:175px;border:0}
+@media (max-width:600px){.son-lecteur{right:16px;bottom:74px}}
