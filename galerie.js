@@ -18,7 +18,8 @@ function frame(){
 function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});frame();
 
-var son=document.getElementById('son'),mu=document.getElementById('musique');
-if(son&&mu){mu.addEventListener('loadedmetadata',function(){son.hidden=false});if(mu.readyState>0)son.hidden=false;
-son.addEventListener('click',function(){if(mu.paused){mu.volume=.6;mu.play().then(function(){son.setAttribute('aria-pressed','true');son.setAttribute('aria-label','Couper la musique')}).catch(function(){})}else{mu.pause();son.setAttribute('aria-pressed','false');son.setAttribute('aria-label','Activer la musique')}})}
+var son=document.getElementById('son'),lec=document.getElementById('son-lecteur');
+if(son&&lec){son.addEventListener('click',function(){var open=lec.hidden;
+if(open&&!lec.firstChild){var f=document.createElement('iframe');f.src='https://embed.music.apple.com/fr/album/1978/1303175468?i=1303175469&theme=light';f.title='Musique : 1978';f.allow='autoplay *; encrypted-media *';f.setAttribute('sandbox','allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');f.loading='lazy';lec.appendChild(f)}
+lec.hidden=!open;son.setAttribute('aria-pressed',open?'true':'false');son.setAttribute('aria-label',open?'Fermer la musique':'Activer la musique')})}
 })();
