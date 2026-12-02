@@ -41,6 +41,8 @@
   <a href="/">Accueil</a><a href="proprietaires">Propriétaires</a><a href="hotels">Hôtels &amp; conciergeries</a><a href="partenaires">Conciergeries partenaires</a><a href="galerie">Galerie</a><a href="/blog/">Conseils propriétaires</a><a href="#rendez-vous">Contact</a>
 </nav>
 <main class="gal">
+<button class="son" id="son" type="button" aria-pressed="false" aria-label="Activer la musique" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+<audio id="musique" src="media/galerie/galatee-1978.mp3" preload="metadata" loop></audio>
 <section class="peek" id="peek">
   <div class="peek-stage">
     <div class="peek-art"><img src="media/galerie/hugo-mallebay-portrait.jpg" fetchpriority="high" decoding="async" alt="Portrait de Hugo Mallebay" width="1400" height="1960"></div>
@@ -53,26 +55,42 @@
 <div id="oeuvres"><section class="room" style="--c:#E8366A">
   <div class="room-art">
     <div class="cmp">
-      <img class="col" src="media/galerie/hugo-mallebay-oeil-rose.jpg" alt="L’Œil rose, œuvre de Hugo Mallebay" width="1000" height="1400" loading="lazy" decoding="async">
+      <img class="col" src="media/galerie/hugo-mallebay-oeil-rose.jpg" alt="COCO SÉRIE numéro 1, affiche de Hugo Mallebay" width="1000" height="1400" loading="lazy" decoding="async">
     </div>
     <img class="sig-w" src="media/galerie/signature-mallebay.png" alt="" aria-hidden="true" width="1200" height="448" loading="lazy" decoding="async">
-    <p class="cartel-w">COCO SÉRIE · Numéro 1/5<br>Format A1 (59,4 × 84,1 cm)</p>
+    <p class="cartel-w">COCO SÉRIE · Numéro 1/5<br>Publicité Chanel années 1990 · campagne Claudia Schiffer<br>Format A1 (59,4 × 84,1 cm) · Vendu</p>
   </div>
 </section><section class="room" style="--c:#F0A73A">
   <div class="room-art">
     <div class="cmp">
-      <img class="col" src="media/galerie/hugo-mallebay-oeil-soleil.jpg" alt="L’Œil soleil, œuvre de Hugo Mallebay" width="1000" height="1400" loading="lazy" decoding="async">
+      <img class="col" src="media/galerie/hugo-mallebay-oeil-soleil.jpg" alt="COCO SÉRIE numéro 2, affiche de Hugo Mallebay" width="1000" height="1400" loading="lazy" decoding="async">
     </div>
     <img class="sig-w" src="media/galerie/signature-mallebay.png" alt="" aria-hidden="true" width="1200" height="448" loading="lazy" decoding="async">
-    <p class="cartel-w">COCO SÉRIE · Numéro 2/5<br>Format A1 (59,4 × 84,1 cm)</p>
+    <p class="cartel-w">COCO SÉRIE · Numéro 2/5<br>Publicité Chanel années 1990 · campagne Claudia Schiffer<br>Format A1 (59,4 × 84,1 cm) · Vendu</p>
   </div>
 </section><section class="room" style="--c:#7FA8D8">
   <div class="room-art">
     <div class="cmp">
-      <img class="col" src="media/galerie/hugo-mallebay-oeil-bleu.jpg" alt="L’Œil bleu, œuvre de Hugo Mallebay" width="1000" height="1400" loading="lazy" decoding="async">
+      <img class="col" src="media/galerie/hugo-mallebay-oeil-bleu.jpg" alt="COCO SÉRIE numéro 3, affiche de Hugo Mallebay" width="1000" height="1400" loading="lazy" decoding="async">
     </div>
     <img class="sig-w" src="media/galerie/signature-mallebay.png" alt="" aria-hidden="true" width="1200" height="448" loading="lazy" decoding="async">
-    <p class="cartel-w">COCO SÉRIE · Numéro 3/5<br>Format A1 (59,4 × 84,1 cm)</p>
+    <p class="cartel-w">COCO SÉRIE · Numéro 3/5<br>Publicité Chanel années 1990 · campagne Claudia Schiffer<br>Format A1 (59,4 × 84,1 cm) · Vendu</p>
+  </div>
+</section><section class="room" style="--c:#1F6B4F">
+  <div class="room-art">
+    <div class="cmp" style="aspect-ratio:1000/1333">
+      <img class="col" src="media/galerie/hugo-mallebay-coco-4.jpg" alt="COCO SÉRIE numéro 4, affiche de Hugo Mallebay" width="1000" height="1333" loading="lazy" decoding="async">
+    </div>
+    <img class="sig-w" src="media/galerie/signature-mallebay.png" alt="" aria-hidden="true" width="1200" height="448" loading="lazy" decoding="async">
+    <p class="cartel-w">COCO SÉRIE · Numéro 4/5<br>Publicité Chanel années 1990 · campagne Claudia Schiffer<br>Format A1 (59,4 × 84,1 cm) · Vendu</p>
+  </div>
+</section><section class="room">
+  <div class="room-art">
+    <div class="cmp" style="aspect-ratio:1000/1333">
+      <img class="col" src="media/galerie/hugo-mallebay-julian-lennon.jpg" alt="Julian Lennon 1967, photographie peinte par Hugo Mallebay" width="1000" height="1333" loading="lazy" decoding="async">
+    </div>
+    <img class="sig-w" src="media/galerie/signature-mallebay.png" alt="" aria-hidden="true" width="1200" height="448" loading="lazy" decoding="async">
+    <p class="cartel-w">Julian Lennon 1967<br>Photographie noir et blanc peinte à la main à l’acrylique<br>70 × 100 cm · Encadrée · Vendu</p>
   </div>
 </section></div>
 <section class="details">
