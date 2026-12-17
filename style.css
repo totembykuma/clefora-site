@@ -354,3 +354,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line-light);padding-to
 .choices{grid-template-columns:1fr}
 /* Ligne au-dessus du titre des pages : plus lisible */
 .page-hero .in>.caps{font-size:13px;letter-spacing:.26em;color:var(--ivory);opacity:1;text-shadow:0 1px 14px rgba(20,11,13,.6)}
+#lead-form textarea{display:block;width:100%;margin-top:8px;font:400 20px/1.4 var(--serif);color:var(--ink);padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent;resize:vertical;min-height:84px;outline:0}
+#lead-form textarea:focus{border-color:var(--wine)}
+#lead-form textarea::placeholder{font-style:italic;color:#b3a9a6;opacity:1}

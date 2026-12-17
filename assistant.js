@@ -38,12 +38,14 @@
       {k:"surface",ask:"Quelle est sa taille ?",opts:["Studio","2 pièces","3 pièces","4 pièces et plus"]},
       {k:"formule",ask:"Quelle location envisagez-vous ?",opts:["Courte durée","Bail mobilité","Je ne sais pas encore"]},
       {k:"metro",skip:paris,ask:"À combien de minutes à pied se trouve la station de métro la plus proche ?",opts:["5 minutes ou moins","Plus de 5 minutes","Je ne sais pas"]},
-      {k:"disponibilite",ask:"Quand le bien sera-t-il disponible ?",opts:["Dès maintenant","D’ici 3 mois","Plus tard"]}]},
+      {k:"disponibilite",ask:"Quand le bien sera-t-il disponible ?",opts:["Dès maintenant","D’ici 3 mois","Plus tard"]},
+      {k:"details",ask:"Dites-m’en un peu plus sur votre bien : surface, pièces, chambres…",text:/^[\s\S]{10,600}$/,err:"Quelques mots de plus, s’il vous plaît (10 caractères minimum)."}]},
     hotel:{profil:"Hôtel / conciergerie",key:KEY_CAPITAL,steps:[
       {k:"etablissement",ask:"Avec plaisir. Vous êtes…",opts:["Un hôtel","Une conciergerie","Une résidence"]},
       {k:"volume",ask:"Combien de chambres ou d’appartements à entretenir ?",opts:["Moins de 10","10 à 30","Plus de 30"]},
       {k:"linge",ask:"Souhaitez-vous que nous fournissions le linge ?",opts:["Avec linge","Sans linge","À discuter"]},
-      {k:"code_postal",ask:"Le <em>code postal</em> de votre établissement ?",text:/^\d{5}$/,err:"Un code postal à cinq chiffres, s’il vous plaît."}]},
+      {k:"code_postal",ask:"Le <em>code postal</em> de votre établissement ?",text:/^\d{5}$/,err:"Un code postal à cinq chiffres, s’il vous plaît."},
+      {k:"details",ask:"Un mot sur votre établissement : nombre de chambres, quartier, besoins…",text:/^[\s\S]{10,600}$/,err:"Quelques mots de plus, s’il vous plaît (10 caractères minimum)."}]},
     part:{profil:"Conciergerie partenaire",key:KEY_MFY,steps:[
       {k:"code_postal",ask:"Bienvenue. Quel est le <em>code postal</em> de votre agence ?",text:/^\d{5}$/,err:"Un code postal à cinq chiffres, s’il vous plaît."},
       {k:"biens_geres",ask:"Combien de logements gérez-vous aujourd’hui ?",opts:["Moins de 20","20 à 100","Plus de 100"]}]}
@@ -63,7 +65,7 @@
   function ask(){var s=cur();if(!s)return send();if(s.skip&&s.skip()){step++;return ask()}
     say(s.ask,function(){
       if(s.opts)chips(s.opts.map(function(o){return{t:o,go:function(){answer(o)}}}));
-      else{wait=s;inp.placeholder=s.k==="telephone"?"06 00 00 00 00":s.k==="code_postal"?"75015":"Prénom et nom";inp.inputMode=s.k==="nom"?"text":"numeric";inp.focus()}})}
+      else{wait=s;inp.placeholder=s.k==="telephone"?"06 00 00 00 00":s.k==="code_postal"?"75015":s.k==="details"?"Ex. : 60 m², 3 pièces, 2 chambres":"Prénom et nom";inp.inputMode=(s.k==="nom"||s.k==="details")?"text":"numeric";inp.focus()}})}
   function answer(v){var s=cur();
     if(s.k==="rgpd"&&v!=="J’accepte"){flow=null;say("Bien entendu, rien ne sera transmis. Vous pouvez toujours nous écrire via le formulaire ou poser une question ici.");return}
     if(s.text&&!s.text.test(v)){say(s.err,function(){wait=s;inp.focus()});return}
@@ -82,7 +84,7 @@
     try{if(Date.now()-(+localStorage.getItem("clefora_last")||0)<60000){done();return}}catch(_){}
     sending=true;var q=score(),body={access_key:flow.key,subject:"Clefora · Concierge · "+lead.profil+(q?" · "+q:""),from_name:"Concierge Clefora",botcheck:"",source:"Assistant du site ("+location.pathname+")"};
     if(q)body.qualification=q;
-    for(var k in lead)if(k!=="rgpd")body[k]=String(lead[k]).slice(0,80);
+    for(var k in lead)if(k!=="rgpd")body[k]=String(lead[k]).slice(0,k==="details"?600:80);
     say("Je transmets votre demande…");
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(d){if(!d.success)throw 0;try{localStorage.setItem("clefora_last",Date.now())}catch(_){}done()})
