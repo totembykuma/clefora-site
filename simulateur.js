@@ -1,24 +1,24 @@
 /* Simulateur de revenus : calcul local, rien n'est envoyé tant que le formulaire n'est pas validé.
-   Chiffres volontairement prudents. */
+   Chiffres au prix du marché (pas de décote de prudence, choix William 18/12). */
 (function(){
   /* Données de marché 2026, à rafraîchir chaque trimestre.
      LC : loyer médian €/m² par arrondissement (OLAP, janv. 2026), majoré de 5 % pour le meublé.
-     CD : revenu Airbnb brut €/m²/mois par secteur (BNB Calc sept. 2026, minoré de 15 % par prudence).
+     CD : revenu Airbnb brut €/m²/mois par secteur (BNB Calc sept. 2026, prix du marché).
      BM : loyer meublé majoré (plafond « référence majorée », charges comprises). */
   var OLAP={1:52.5,2:49,3:48.5,4:51,5:47,6:53,7:52,8:49.5,9:44,10:42,11:43.5,12:38.5,13:36,14:40.5,15:41,16:48,17:43,18:37.5,19:35,20:36.5},
       M={meuble:1.05,bm:1.15,vacance:1/12,
         plat:{cd:.15,bm:.05,lc:0},hon:{cd:0,bm:0,lc:0}};
   /* Hors Paris : loyers d'annonce par commune, toute la France, Corse et outre-mer compris
      (« Carte des loyers » 2025, ministère de la Transition écologique, data.gouv.fr), interrogés à la demande.
-     Courte durée hors Paris : estimée à partir du loyer local (×1,8 en petite couronne, comme nos données 2026 ;
-     ×1,4 ailleurs, coefficient prudent faute de donnée publique commune par commune). */
+     Courte durée hors Paris : estimée à partir du loyer local (×2,1 en petite couronne, comme nos données 2026 ;
+     ×1,6 ailleurs, faute de donnée publique commune par commune). */
   var GEO="https://data.geopf.fr/geocodage/search?limit=6&autocomplete=1&q=",
       TAB="https://tabular-api.data.gouv.fr/api/resources/",
       RES={p12:"14a1fe11-b2d1-49b3-9f6b-83d12df9482c",p3:"5e3b28a4-cf56-43a3-ae79-43cceeb27f8c"},
       DVF="851d342f-9c96-41c1-924a-11a7a7aae8a6",vcache={},
       cache={},place=null,sugg={},tm=0,seq=0;
   function paris(insee){var a=+insee.slice(3);if(!/^751\d\d$/.test(insee)||a<1||a>20)return null;
-    return {lc:OLAP[a]*M.meuble,cd:(a<=8||a===16)?95:(a===13||a>=18)?62:78,ref:40,fourchette:.1}}
+    return {lc:OLAP[a]*M.meuble,cd:(a<=8||a===16)?112:(a===13||a>=18)?73:92,ref:40,fourchette:.1}}
   function loyer(insee,typo){var k=insee+typo;if(cache[k])return Promise.resolve(cache[k]);
     return fetch(TAB+RES[typo]+"/data/?INSEE_C__exact="+encodeURIComponent(insee)).then(function(r){if(!r.ok)throw 0;return r.json()})
       .then(function(j){var d=j.data&&j.data[0];if(!d||!d.loypredm2)throw 0;return cache[k]=+d.loypredm2})}
@@ -55,7 +55,7 @@
     msg.innerHTML="Recherche des loyers à "+place.city+"…";
     loyer(place.insee,typo).then(function(l){if(my!==seq)return;
       var pc=/^9[234]/.test(place.insee);
-      calc({lc:l,cd:l*(pc?1.8:1.4),ref:typo==="p12"?35:65,fourchette:pc?.12:.2},m)
+      calc({lc:l,cd:l*(pc?2.1:1.6),ref:typo==="p12"?35:65,fourchette:pc?.12:.2},m)
     },function(){if(my===seq)reset("Pas de donnée de loyer disponible pour cette commune. <em>Une conciergerie de notre réseau peut estimer votre bien</em> : laissez-nous vos coordonnées ci-dessous.")});
   }
   function calc(z,m){

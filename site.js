@@ -2,7 +2,7 @@
 document.documentElement.classList.add("js");
 (function(){
   /* Navigation : passe en lin dès qu'on quitte l'image d'ouverture */
-  var nav=document.querySelector(".nav"),stage=document.querySelector(".stage,.doors.top");
+  var nav=document.querySelector(".nav"),stage=document.querySelector(".stage");
   function onScroll(){nav.classList.toggle("solid",!stage||window.scrollY>stage.offsetHeight-90)}
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
   var sheet=document.getElementById("sheet");

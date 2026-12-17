@@ -51,6 +51,7 @@ img,video{display:block;max-width:100%}
 .nav ul a{text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;opacity:.85;transition:opacity .3s}
 .nav ul a:hover,.nav ul a[aria-current]{opacity:1}
 .brand{text-decoration:none;font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.42em;margin-right:-.42em;line-height:1;display:flex;align-items:center}
+.home .nav:not(.solid) .brand{opacity:0}
 .brand{transition:opacity .8s}
 .brand .o{width:.8em;height:.8em;margin-right:.42em}
 .menu-btn{all:unset;display:none;justify-self:end;cursor:pointer;font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:10px 0}
