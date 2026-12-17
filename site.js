@@ -2,7 +2,7 @@
 document.documentElement.classList.add("js");
 (function(){
   /* Navigation : passe en lin dès qu'on quitte l'image d'ouverture */
-  var nav=document.querySelector(".nav"),stage=document.querySelector(".stage");
+  var nav=document.querySelector(".nav"),stage=document.querySelector(".stage,.doors.top");
   function onScroll(){nav.classList.toggle("solid",!stage||window.scrollY>stage.offsetHeight-90)}
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
   var sheet=document.getElementById("sheet");
@@ -63,12 +63,12 @@ document.documentElement.classList.add("js");
     if(!prof){msg("Indiquez qui vous êtes.",1,f.querySelector("[name=prof]")||pf);return}
     if(cpv.length!==5){msg("Indiquez votre code postal.",1,document.getElementById("f-cp"));return}
     if(!paris()&&!document.getElementById("f-rgpd").checked){msg("Cochez la case d’accord pour continuer.",1,document.getElementById("f-rgpd"));return}
-    try{if(Date.now()-(+localStorage.getItem("clefora_last")||0)<60000){msg("Votre demande est déjà enregistrée. Nous vous rappelons sous 24 heures.");return}}catch(_){}
+    try{if(Date.now()-(+localStorage.getItem("clefora_last")||0)<60000){msg("Votre demande est déjà enregistrée. Nous vous rappelons sous 24 h, hors week-end et jours fériés.");return}}catch(_){}
     sending=true;btn.disabled=true;
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
       access_key:prof!=="Hôtel / conciergerie"?KEY_MFY:ACCESS_KEY,subject:"Clefora · nouvelle demande ("+prof+")",from_name:"Site Clefora",nom:name.slice(0,80),telephone:tel,profil:prof,code_postal:cpv,estimation:(document.getElementById("f-sim")||{}).value||undefined,botcheck:""})})
     .then(function(r){return r.json()}).then(function(d){
-      if(d.success){msg("Merci. Nous vous rappelons par téléphone sous 24 heures.");f.reset();syncRgpd();if(zo)zo.innerHTML="";try{localStorage.setItem("clefora_last",Date.now())}catch(_){}}
+      if(d.success){msg("Merci. Nous vous rappelons par téléphone sous 24 h, hors week-end et jours fériés.");f.reset();syncRgpd();if(zo)zo.innerHTML="";try{localStorage.setItem("clefora_last",Date.now())}catch(_){}}
       else msg("L’envoi n’a pas abouti. Merci de réessayer dans un instant.",1);
     }).catch(function(){msg("L’envoi n’a pas abouti. Merci de réessayer dans un instant.",1)})
     .finally(function(){sending=false;btn.disabled=false});

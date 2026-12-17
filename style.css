@@ -51,7 +51,6 @@ img,video{display:block;max-width:100%}
 .nav ul a{text-decoration:none;font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;opacity:.85;transition:opacity .3s}
 .nav ul a:hover,.nav ul a[aria-current]{opacity:1}
 .brand{text-decoration:none;font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:.42em;margin-right:-.42em;line-height:1;display:flex;align-items:center}
-.home .nav:not(.solid) .brand{opacity:0}
 .brand{transition:opacity .8s}
 .brand .o{width:.8em;height:.8em;margin-right:.42em}
 .menu-btn{all:unset;display:none;justify-self:end;cursor:pointer;font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:10px 0}
@@ -339,3 +338,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line-light);padding-to
 .vin .btn{color:var(--ivory)}
 .vin .btn:hover{background:var(--ivory);color:var(--wine);border-color:var(--ivory)}
 .band blockquote:has(em){font-style:normal}.band blockquote:has(em) em{font-style:italic}
+
+/* Accueil : choix de catégorie dès le premier écran */
+.doors.top{position:relative}
+.doors.top .door{min-height:100vh;min-height:100svh}
+.choose{position:absolute;z-index:2;top:calc(120px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;color:var(--ivory);pointer-events:none;font-size:clamp(40px,5vw,72px);font-style:italic;display:grid;gap:12px;text-shadow:0 1px 24px rgba(20,11,13,.5)}
+.choose .caps{font-style:normal;color:#EBD3D7}
+.page-hero .btn{justify-self:start;margin-top:8px}
+.page-hero .btn.fill:hover{background:var(--ivory);color:var(--wine);border-color:var(--ivory)}
+@media (max-width:860px){.doors.top .door{min-height:50vh;min-height:50svh;padding-bottom:28px}.doors.top .door h2{font-size:40px;margin:6px 0 8px}.doors.top .door .tag{margin-bottom:10px}.choose{top:calc(84px + env(safe-area-inset-top,0px));font-size:34px;gap:6px}}

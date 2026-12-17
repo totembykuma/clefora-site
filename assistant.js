@@ -88,7 +88,7 @@
       .then(function(r){return r.json()}).then(function(d){if(!d.success)throw 0;try{localStorage.setItem("clefora_last",Date.now())}catch(_){}done()})
       .catch(function(){say("L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-nous à contact@clefora.fr.",function(){menu()})})
       .then(function(){sending=false;flow=null})}
-  function done(){say("C’est noté, "+(lead.nom||"").split(" ")[0]+". Nous vous rappelons par téléphone sous 24 heures.",function(){chips([{t:"Une autre question",go:menuQ}])})}
+  function done(){say("C’est noté, "+(lead.nom||"").split(" ")[0]+". Nous vous rappelons par téléphone sous 24 h, hors week-end et jours fériés.",function(){chips([{t:"Une autre question",go:menuQ}])})}
 
   /* ---------- Questions fréquentes (mots-clés) ---------- */
   var FAQ=[
@@ -97,13 +97,13 @@
     [/bail mobilit/,"Le bail mobilité est un bail meublé de 1 à 10 mois, pour un locataire en formation, en mission ou en mutation. Moins de rotations, des revenus réguliers : nous vous présentons cette formule lors de l’estimation, gratuite et sans engagement."],
     [/courte dur|airbnb|booking|saisonn|touris/,"La courte durée offre le meilleur rendement, avec des règles à respecter (déclaration en mairie, plafond de nuitées pour une résidence principale). Nous les vérifions avec vous lors de l’appel."],
     [/zone|o[uù] |secteur|banlieue|arrondissement|ville|m[ée]tro/,"Nous intervenons à Paris et en proche banlieue, pour les biens situés à cinq minutes à pied d’une station de métro. Ailleurs, nous vous orientons vers une conciergerie partenaire de votre région."],
-    [/d[ée]lai|quand|combien de temps|photo|rapide/,"Estimation sous 24 heures, photographies sous 72 heures. Pour un hôtel, devis sous 24 heures."],
+    [/d[ée]lai|quand|combien de temps|photo|rapide/,"Rappel sous 24 h, hors week-end et jours fériés, puis estimation gratuite. Pour un hôtel, devis sous 24 heures."],
     [/m[ée]nage|linge|draps|nettoy|chambre|h[oô]tel/,"Ménage et linge de standard hôtelier, pour les hôtels comme pour les conciergeries. Chaque passage est photographié et contrôlé.",function(){chips([{t:"Demander un devis",go:function(){start("hotel")}}])}],
     [/engag|contrat|r[ée]sili|mandat|dur[ée]e minimum/,"Pour le ménage, aucun engagement : vous restez parce que vous êtes satisfait. Les mandats de gestion sont signés directement avec la maison partenaire, sans intermédiaire."],
     [/assur/,"Les prestations de ménage sont assurées par Hiscox."],
     [/qui |clefora|made ?for ?you|capital|soci[ée]t[ée]|maison/,"Clefora fait partie de <em>Made for You</em>, la conciergerie, et de <em>Capital Nettoyage</em>, le ménage hôtelier. Nous orientons chaque demande vers la bonne maison."],
     [/lead|partenaire|r[ée]seau|apporteur|propri[ée]taires? qualifi/,"Conciergeries partout en France : nous vous transmettons des propriétaires qualifiés près de chez vous, sans abonnement. <a href=\"partenaires\">Découvrir le réseau</a>."],
-    [/appel|t[ée]l[ée]phone|humain|conseiller|rendez|rdv|parler/,"Avec plaisir. Dites-moi qui vous êtes, je prends votre numéro et nous vous rappelons sous 24 heures :",function(){menu()}],
+    [/appel|t[ée]l[ée]phone|humain|conseiller|rendez|rdv|parler/,"Avec plaisir. Dites-moi qui vous êtes, je prends votre numéro et nous vous rappelons sous 24 h, hors week-end et jours fériés :",function(){menu()}],
     [/^(bonjour|bonsoir|salut|hello|coucou)/,"Bonjour. Que puis-je faire pour vous ?",function(){menu()}],
     [/merci/,"Avec plaisir. Je reste à votre disposition."]
   ];
