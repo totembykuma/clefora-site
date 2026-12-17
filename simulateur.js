@@ -7,7 +7,7 @@
      BM : loyer meublé majoré (plafond « référence majorée », charges comprises). */
   var OLAP={1:52.5,2:49,3:48.5,4:51,5:47,6:53,7:52,8:49.5,9:44,10:42,11:43.5,12:38.5,13:36,14:40.5,15:41,16:48,17:43,18:37.5,19:35,20:36.5},
       M={meuble:1.05,bm:1.15,vacance:1/12,
-        plat:{cd:.15,bm:.05,lc:0},hon:{cd:0,bm:0,lc:0}};
+        plat:{cd:0,bm:0,lc:0},hon:{cd:0,bm:0,lc:0}};
   /* Hors Paris : loyers d'annonce par commune, toute la France, Corse et outre-mer compris
      (« Carte des loyers » 2025, ministère de la Transition écologique, data.gouv.fr), interrogés à la demande.
      Courte durée hors Paris : estimée à partir du loyer local (×2,1 en petite couronne, comme nos données 2026 ;
@@ -69,12 +69,12 @@
     rows.forEach(function(r){var key=r.dataset.k,n=net[key];
       r.querySelector(".v").innerHTML=r50(n.v*(1-z.fourchette))+" – "+r50(n.v*(1+z.fourchette))+"<small>€</small>";
       r.querySelector(".n span").textContent="Loyers ≈ "+r50(brut[key])+" €";
-      r.querySelector(".n b").textContent="Frais de plateforme déduits";
+      r.querySelector(".n b").textContent="Revenu brut, par mois";
       r.querySelector(".bar i").style.width=Math.round(n.v/net[best].v*100)+"%";
       r.classList.toggle("best",key===best);
-      summ.push(key.toUpperCase()+" net "+r50(n.v)+" €");
+      summ.push(key.toUpperCase()+" brut "+r50(n.v)+" €");
     });
-    msg.innerHTML="Environ <em>"+r50(net[best].v)+" € par mois</em>, soit "+fmt.format(Math.round(net[best].v*12/100)*100)+" € par an en "+(best==="cd"?"courte durée":"bail mobilité")+", après frais de plateforme.";
+    msg.innerHTML="Environ <em>"+r50(net[best].v)+" € par mois</em>, soit "+fmt.format(Math.round(net[best].v*12/100)*100)+" € par an en "+(best==="cd"?"courte durée":"bail mobilité")+", en brut.";
     if(fsim)fsim.value=place.label+" · "+LBL[p]+(m?" · "+m+" m²":"")+" · "+summ.join(" / ");
     if(fcp&&!fcp.value&&place.cp){fcp.value=place.cp;fcp.dispatchEvent(new Event("input"))}
   }
