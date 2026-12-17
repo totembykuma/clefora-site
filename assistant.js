@@ -3,7 +3,6 @@
 (function(){
   "use strict";
   var KEY_CAPITAL="75f0b8b4-63fd-4f63-b4e1-7ea272593b71",KEY_MFY="d46879e2-0d24-4c07-8ddc-430a89f83e86";
-  var BOOK="https://calendar.google.com/calendar/appointments/schedules/AcZssZ19p-XRw6DHfBLPKKoHdhRiLhGFMdUIKILHLs0DaoYWiAEFn2NY4NinHK8IGGSyq4xHcgd0jCD3";
   var css=document.createElement("link");css.rel="stylesheet";css.href="/assistant.css";document.head.appendChild(css);
 
   var KEY_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="10" r="2.4"/><path d="M11 12.2 10.2 17h3.6L13 12.2"/></svg>';
@@ -87,9 +86,9 @@
     say("Je transmets votre demande…");
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(d){if(!d.success)throw 0;try{localStorage.setItem("clefora_last",Date.now())}catch(_){}done()})
-      .catch(function(){say("L’envoi n’a pas abouti. Vous pouvez réserver directement un appel :",function(){chips([{t:"Choisir un créneau",href:BOOK,fill:1}])})})
+      .catch(function(){say("L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-nous à contact@clefora.fr.",function(){menu()})})
       .then(function(){sending=false;flow=null})}
-  function done(){say("C’est noté, "+(lead.nom||"").split(" ")[0]+". Nous vous rappelons sous 24 heures. Pour gagner du temps, choisissez dès maintenant votre créneau d’appel :",function(){chips([{t:"Choisir un créneau",href:BOOK,fill:1},{t:"Une autre question",go:menuQ}])})}
+  function done(){say("C’est noté, "+(lead.nom||"").split(" ")[0]+". Nous vous rappelons par téléphone sous 24 heures.",function(){chips([{t:"Une autre question",go:menuQ}])})}
 
   /* ---------- Questions fréquentes (mots-clés) ---------- */
   var FAQ=[
@@ -104,13 +103,13 @@
     [/assur/,"Les prestations de ménage sont assurées par Hiscox."],
     [/qui |clefora|made ?for ?you|capital|soci[ée]t[ée]|maison/,"Clefora fait partie de <em>Made for You</em>, la conciergerie, et de <em>Capital Nettoyage</em>, le ménage hôtelier. Nous orientons chaque demande vers la bonne maison."],
     [/lead|partenaire|r[ée]seau|apporteur|propri[ée]taires? qualifi/,"Conciergeries partout en France : nous vous transmettons des propriétaires qualifiés près de chez vous, sans abonnement. <a href=\"partenaires\">Découvrir le réseau</a>."],
-    [/appel|t[ée]l[ée]phone|humain|conseiller|rendez|rdv|parler/,"Avec plaisir. Choisissez le créneau qui vous convient :",function(){chips([{t:"Choisir un créneau",href:BOOK,fill:1}])}],
+    [/appel|t[ée]l[ée]phone|humain|conseiller|rendez|rdv|parler/,"Avec plaisir. Dites-moi qui vous êtes, je prends votre numéro et nous vous rappelons sous 24 heures :",function(){menu()}],
     [/^(bonjour|bonsoir|salut|hello|coucou)/,"Bonjour. Que puis-je faire pour vous ?",function(){menu()}],
     [/merci/,"Avec plaisir. Je reste à votre disposition."]
   ];
   function faq(t){var s=t.toLowerCase();
     for(var i=0;i<FAQ.length;i++)if(FAQ[i][0].test(s)){var f=FAQ[i][2];say(FAQ[i][1],f);return}
-    say("Je n’ai pas la réponse à cette question, mais nous l’aurons au téléphone.",function(){chips([{t:"Choisir un créneau",href:BOOK,fill:1},{t:"Voir les questions fréquentes",go:menuQ}])})}
+    say("Je n’ai pas la réponse à cette question, mais nous l’aurons au téléphone.",function(){chips([{t:"Être rappelé",go:menu},{t:"Voir les questions fréquentes",go:menuQ}])})}
   function menuQ(){say("Que souhaitez-vous savoir ?",function(){chips(["Vos honoraires","Votre zone","Le bail mobilité","Les délais","Qui êtes-vous ?"].map(function(q){return{t:q,go:function(){faq(q)}}}))})}
   function menu(){chips([
     {t:"J’ai un bien à confier",go:function(){start("prop")}},
