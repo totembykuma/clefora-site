@@ -50,7 +50,7 @@
   };
   var CONTACT=[
     {k:"nom",ask:"Merci. À quel nom puis-je transmettre votre demande ?",text:/^.{2,80}$/,err:"Votre prénom et votre nom, s’il vous plaît."},
-    {k:"telephone",ask:"Et le numéro où vous rappeler ?",text:/^(?:\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}$/,err:"Un numéro français, par exemple 06 12 34 56 78."},
+    {k:"telephone",ask:"Et le numéro où vous rappeler ?",text:/^(?:\+33\s?|0)[1-9](?:[\s.-]?\d{2}){4}$/,err:"Un numéro français, par exemple 06 00 00 00 00."},
     {k:"rgpd",skip:paris,ask:"Dernière chose : acceptez-vous d’être recontacté et que votre demande soit transmise à un partenaire de Clefora, qui rémunère cette mise en relation ? <a href=\"/confidentialite\">En savoir plus</a>.",opts:["J’accepte","Je refuse"]}];
 
   /* Paris intramuros : pas de question métro ni de consentement (demande traitée en direct) */
@@ -63,7 +63,7 @@
   function ask(){var s=cur();if(!s)return send();if(s.skip&&s.skip()){step++;return ask()}
     say(s.ask,function(){
       if(s.opts)chips(s.opts.map(function(o){return{t:o,go:function(){answer(o)}}}));
-      else{wait=s;inp.placeholder=s.k==="telephone"?"06 12 34 56 78":s.k==="code_postal"?"75015":"Prénom et nom";inp.inputMode=s.k==="nom"?"text":"numeric";inp.focus()}})}
+      else{wait=s;inp.placeholder=s.k==="telephone"?"06 00 00 00 00":s.k==="code_postal"?"75015":"Prénom et nom";inp.inputMode=s.k==="nom"?"text":"numeric";inp.focus()}})}
   function answer(v){var s=cur();
     if(s.k==="rgpd"&&v!=="J’accepte"){flow=null;say("Bien entendu, rien ne sera transmis. Vous pouvez toujours nous écrire via le formulaire ou poser une question ici.");return}
     if(s.text&&!s.text.test(v)){say(s.err,function(){wait=s;inp.focus()});return}
