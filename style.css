@@ -347,3 +347,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line-light);padding-to
 .page-hero .btn{justify-self:start;margin-top:8px}
 .page-hero .btn.fill:hover{background:var(--ivory);color:var(--wine);border-color:var(--ivory)}
 @media (max-width:860px){.doors.top .door{min-height:50vh;min-height:50svh;padding-bottom:28px}.doors.top .door h2{font-size:40px;margin:6px 0 8px}.doors.top .door .tag{margin-bottom:10px}.choose{top:calc(84px + env(safe-area-inset-top,0px));font-size:34px;gap:6px}}
+/* Cases « Vous êtes » : texte toujours dans le cadre */
+#lead-form .choice{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.choice small{letter-spacing:.08em;line-height:1.4}
+.choices{grid-template-columns:1fr}
+/* Ligne au-dessus du titre des pages : plus lisible */
+.page-hero .in>.caps{font-size:13px;letter-spacing:.26em;color:var(--ivory);opacity:1;text-shadow:0 1px 14px rgba(20,11,13,.6)}
