@@ -322,3 +322,20 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line-light);padding-to
 .moi-sig{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1;color:var(--wine)!important;margin:34px 0 40px;display:grid;gap:12px}
 .moi-sig .caps{font-style:normal;color:var(--ink-soft)}
 @media (max-width:860px){.moi{grid-template-columns:1fr}.moi-ph{max-width:420px;margin-right:18px}}
+
+/* Épuré (17/12) : une idée par bloc */
+.qui{display:grid;gap:28px;justify-items:center;text-align:center}
+.qui ul{list-style:none;margin:0;padding:0;font-family:var(--serif);font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1.12}
+.qui li:last-child{font-style:italic;color:var(--rose)}
+.band blockquote em{color:var(--rose-soft)}
+.etapes{display:grid;gap:28px;justify-items:center}
+.etapes ol{list-style:none;margin:0;padding:0;counter-reset:e;display:grid;gap:6px}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:48px 1fr;align-items:baseline;font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.4vw,42px);line-height:1.3}
+.etapes li::before{content:counter(e);font-style:italic;color:var(--rose);font-size:.6em}
+.etapes p.caps{color:var(--ink-soft);margin-top:28px;text-align:center;line-height:2}
+.vin{background:var(--wine);color:var(--ivory);text-align:center;display:grid;gap:44px;justify-items:center}
+.vin p{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6.4vw,92px);line-height:1.05}
+.vin p em{color:var(--rose-soft);display:block}
+.vin .btn{color:var(--ivory)}
+.vin .btn:hover{background:var(--ivory);color:var(--wine);border-color:var(--ivory)}
+.band blockquote:has(em){font-style:normal}.band blockquote:has(em) em{font-style:italic}

@@ -93,9 +93,9 @@
 
   /* ---------- Questions fréquentes (mots-clés) ---------- */
   var FAQ=[
-    [/honorair|commission|frais|co[uû]t|tarif|prix|pourcentage|%/,"Nos honoraires sont de <em>20 %</em> en courte durée et de <em>15 %</em> en bail mobilité. Rien d’autre. Pour le ménage hôtelier, le devis est établi sous 24 heures selon le nombre de chambres."],
+    [/honorair|commission|frais|co[uû]t|tarif|prix|pourcentage|%/,"Nos honoraires vous sont présentés lors de l’estimation, gratuite et sans engagement. Pour le ménage hôtelier, le devis est établi sous 24 heures selon le nombre de chambres."],
     [/combien.*(gagn|rapport|lou)|revenu|rentab|estim|loyer/,"Cela dépend de l’adresse, de la surface et de la formule. Nous vous adressons une estimation personnalisée sous 24 heures. Cinq questions suffisent.",function(){chips([{t:"Estimer mon bien",go:function(){start("prop")}}])}],
-    [/bail mobilit/,"Le bail mobilité est un bail meublé de 1 à 10 mois, pour un locataire en formation, en mission ou en mutation. Moins de rotations, des revenus réguliers, et nos honoraires sont de 15 %."],
+    [/bail mobilit/,"Le bail mobilité est un bail meublé de 1 à 10 mois, pour un locataire en formation, en mission ou en mutation. Moins de rotations, des revenus réguliers : nous vous présentons cette formule lors de l’estimation, gratuite et sans engagement."],
     [/courte dur|airbnb|booking|saisonn|touris/,"La courte durée offre le meilleur rendement, avec des règles à respecter (déclaration en mairie, plafond de nuitées pour une résidence principale). Nous les vérifions avec vous lors de l’appel."],
     [/zone|o[uù] |secteur|banlieue|arrondissement|ville|m[ée]tro/,"Nous intervenons à Paris et en proche banlieue, pour les biens situés à cinq minutes à pied d’une station de métro. Ailleurs, nous vous orientons vers une conciergerie partenaire de votre région."],
     [/d[ée]lai|quand|combien de temps|photo|rapide/,"Estimation sous 24 heures, photographies sous 72 heures. Pour un hôtel, devis sous 24 heures."],
