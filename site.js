@@ -1,19 +1,5 @@
 /* Clefora : comportements communs à toutes les pages */
 document.documentElement.classList.add("js");
-/* Calendrier de réservation ouvert automatiquement après l'envoi du formulaire */
-window.openCal=function(){
-  if(document.getElementById("cal-ov"))return;
-  var u=document.getElementById("rdv-next").href,back=document.activeElement,ov=document.createElement("div"),box=document.createElement("div"),x=document.createElement("button"),fr=document.createElement("iframe");
-  ov.id="cal-ov";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Choisir votre créneau d’appel");ov.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(43,43,43,.6);display:flex;align-items:center;justify-content:center;padding:16px";
-  box.style.cssText="position:relative;width:min(960px,100%);height:min(760px,100%);background:#fff;border:1px solid #4A1E26";
-  x.type="button";x.textContent="×";x.setAttribute("aria-label","Fermer");x.style.cssText="position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#4A1E26;color:#F2EEEA;font-size:22px;line-height:1;cursor:pointer";
-  fr.src=u+"?gv=true";fr.title="Choisir votre créneau d’appel";fr.style.cssText="width:100%;height:100%;border:0";
-  function close(){ov.remove();document.removeEventListener("keydown",esc);if(back&&back.focus)back.focus()}
-  function esc(e){if(e.key==="Escape")close();else if(e.key==="Tab"){var a=document.activeElement;if(a!==x&&a!==fr){e.preventDefault();x.focus()}}}
-  x.onclick=close;ov.onclick=function(e){if(e.target===ov)close()};document.addEventListener("keydown",esc);
-  box.appendChild(fr);box.appendChild(x);ov.appendChild(box);document.body.appendChild(ov);x.focus();
-};
-document.addEventListener("click",function(e){var a=e.target.closest("#rdv-next");if(a){e.preventDefault();openCal()}});
 (function(){
   /* Navigation : passe en lin dès qu'on quitte l'image d'ouverture */
   var nav=document.querySelector(".nav"),stage=document.querySelector(".stage");
@@ -77,12 +63,12 @@ document.addEventListener("click",function(e){var a=e.target.closest("#rdv-next"
     if(!prof){msg("Indiquez qui vous êtes.",1,f.querySelector("[name=prof]")||pf);return}
     if(cpv.length!==5){msg("Indiquez votre code postal.",1,document.getElementById("f-cp"));return}
     if(!paris()&&!document.getElementById("f-rgpd").checked){msg("Cochez la case d’accord pour continuer.",1,document.getElementById("f-rgpd"));return}
-    try{if(Date.now()-(+localStorage.getItem("clefora_last")||0)<60000){msg("Votre demande est déjà enregistrée. Choisissez votre créneau d’appel.");openCal();return}}catch(_){}
+    try{if(Date.now()-(+localStorage.getItem("clefora_last")||0)<60000){msg("Votre demande est déjà enregistrée. Nous vous rappelons sous 24 h, hors week-end et jours fériés.");return}}catch(_){}
     sending=true;btn.disabled=true;
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
       access_key:prof!=="Hôtel / conciergerie"?KEY_MFY:ACCESS_KEY,subject:"Clefora · nouvelle demande ("+prof+")",from_name:"Site Clefora",nom:name.slice(0,80),telephone:tel,profil:prof,code_postal:cpv,estimation:(document.getElementById("f-sim")||{}).value||undefined,botcheck:""})})
     .then(function(r){return r.json()}).then(function(d){
-      if(d.success){msg("Merci. Dernière étape : choisissez votre créneau d’appel.");openCal();f.reset();syncRgpd();if(zo)zo.innerHTML="";try{localStorage.setItem("clefora_last",Date.now())}catch(_){}}
+      if(d.success){msg("Merci. Nous vous rappelons par téléphone sous 24 h, hors week-end et jours fériés.");f.reset();syncRgpd();if(zo)zo.innerHTML="";try{localStorage.setItem("clefora_last",Date.now())}catch(_){}}
       else msg("L’envoi n’a pas abouti. Merci de réessayer dans un instant.",1);
     }).catch(function(){msg("L’envoi n’a pas abouti. Merci de réessayer dans un instant.",1)})
     .finally(function(){sending=false;btn.disabled=false});

@@ -89,17 +89,17 @@ def links(cur):
     return f'<p>Paris {a}</p><p>{c}</p>'
 
 TERMS = ('<dl class="terms rv">\n'
-         '      <div><dt>Honoraires</dt><dd>20 % en courte durée, 15 % en bail mobilité. Rien d’autre.</dd></div>\n'
-         '      <div><dt>Délais</dt><dd>Estimation sous 24 heures, photographies sous 72 heures.</dd></div>\n'
+         '      <div><dt>Estimation</dt><dd>Gratuite et sans engagement.</dd></div>\n'
+         '      <div><dt>Formules</dt><dd>Courte durée ou bail mobilité.</dd></div>\n'
          '      <div><dt>Condition</dt><dd>Votre bien se trouve à cinq minutes à pied d’une station de métro.</dd></div>\n    </dl>')
 
 def page(slug, place, ou, cp, quartiers, metro, angle, img):
     title = f"Conciergerie Airbnb {place} · Clefora"
-    desc = f"Conciergerie Airbnb et bail mobilité {ou} : location, entrée autonome, ménage hôtelier. Honoraires 20 % ou 15 %, estimation sous 24 h."
+    desc = f"Conciergerie Airbnb et bail mobilité {ou} : location, entrée autonome, ménage hôtelier. Estimation gratuite, sans engagement."
     q = f"<p>Nous intervenons dans tout {place.replace('Paris ', 'le ')}, notamment {quartiers}.</p>" if quartiers else ""
     body = (hero(img, f"Conciergerie · {place}", f"Votre appartement {ou}, tenu comme <em>une suite</em>.")
       + f'  <section class="s wrap manifest">\n    <p class="big rv">{angle} <em>Nous le louons, vous en recevez les revenus.</em></p>\n    {LOGOS}\n'
-      + f'    <p class="rv lede">Clefora fait partie de Made for You et Capital Nettoyage : la conciergerie loue et accueille, le ménage hôtelier entretient.</p>\n  </section>\n'
+      + f'    <p class="rv lede">Clefora fait partie de Made for You et Capital Nettoyage : la conciergerie loue et gère les séjours, le ménage hôtelier entretient.</p>\n  </section>\n'
       + '  <section class="wrap" style="padding-bottom:clamp(96px,14vw,180px)">\n    <div class="trio">\n'
       + f'      <div class="rv"><b>i.</b><h3>Le quartier</h3>{q or "<p>Nous intervenons dans toute la ville, au plus près des stations.</p>"}</div>\n'
       + f'      <div class="rv"><b>ii.</b><h3>Le métro</h3><p>Nous acceptons les biens à cinq minutes à pied d’une station : ici, les {metro}.</p></div>\n'
@@ -112,7 +112,7 @@ def page(slug, place, ou, cp, quartiers, metro, angle, img):
 def hub():
     slug = "conciergerie-paris"
     title = "Conciergerie Airbnb à Paris et proche banlieue · Clefora"
-    desc = "Conciergerie Airbnb et bail mobilité dans les 20 arrondissements de Paris et la proche banlieue desservie par le métro. Honoraires 20 % ou 15 %."
+    desc = "Conciergerie Airbnb et bail mobilité dans les 20 arrondissements de Paris et la proche banlieue desservie par le métro. Estimation gratuite, sans engagement."
     arr = "".join(f'<li><a href="conciergerie-paris-{s}">Paris {s}</a></li>' for s, *_ in ARR)
     com = "".join(f'<li><a href="conciergerie-{s}">{n}</a></li>' for s, n, *_ in COM)
     body = (hero("salon-moulures", "Conciergerie · Paris et proche banlieue", "Paris, <em>arrondissement par arrondissement</em>.")

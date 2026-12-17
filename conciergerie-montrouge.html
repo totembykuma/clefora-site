@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Conciergerie Airbnb Montrouge · Clefora</title>
-<meta name="description" content="Conciergerie Airbnb et bail mobilité à Montrouge : location, entrée autonome, ménage hôtelier. Honoraires 20 % ou 15 %, estimation sous 24 h.">
+<meta name="description" content="Conciergerie Airbnb et bail mobilité à Montrouge : location, entrée autonome, ménage hôtelier. Estimation gratuite, sans engagement.">
 <link rel="canonical" href="https://clefora.fr/conciergerie-montrouge">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Conciergerie Airbnb Montrouge · Clefora">
-<meta property="og:description" content="Conciergerie Airbnb et bail mobilité à Montrouge : location, entrée autonome, ménage hôtelier. Honoraires 20 % ou 15 %, estimation sous 24 h.">
+<meta property="og:description" content="Conciergerie Airbnb et bail mobilité à Montrouge : location, entrée autonome, ménage hôtelier. Estimation gratuite, sans engagement.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clefora.fr/conciergerie-montrouge">
 <meta property="og:site_name" content="Clefora">
@@ -23,6 +23,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Conciergerie Airbnb et bail mobilité, Montrouge", "serviceType": "Gestion locative courte durée et bail mobilité", "provider": {"@id": "https://clefora.fr/#org"}, "areaServed": {"@type": "Place", "name": "Montrouge"}, "url": "https://clefora.fr/conciergerie-montrouge"}, {"@type": "ProfessionalService", "@id": "https://clefora.fr/#org", "name": "Clefora", "url": "https://clefora.fr/", "parentOrganization": [{"@type": "Organization", "name": "Made for You"}, {"@type": "Organization", "name": "Capital Nettoyage"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://clefora.fr/"}, {"@type": "ListItem", "position": 2, "name": "Conciergerie à Paris", "item": "https://clefora.fr/conciergerie-paris"}, {"@type": "ListItem", "position": 3, "name": "Montrouge", "item": "https://clefora.fr/conciergerie-montrouge"}]}]}</script>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+<script src="assistant.js" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -48,7 +49,7 @@
   <section class="s wrap manifest">
     <p class="big rv">Directement reliée au centre par la ligne 4, Montrouge est prisée des jeunes actifs en mission. <em>Nous le louons, vous en recevez les revenus.</em></p>
     <div class="with rv"><span class="caps">Avec</span><img src="media/logo-e090edc58d.png" alt="Made for You" loading="lazy" decoding="async"><img src="media/logo-8f74bda03c.png" alt="Capital Nettoyage" loading="lazy" decoding="async"></div>
-    <p class="rv lede">Clefora fait partie de Made for You et Capital Nettoyage : la conciergerie loue et accueille, le ménage hôtelier entretient.</p>
+    <p class="rv lede">Clefora fait partie de Made for You et Capital Nettoyage : la conciergerie loue et gère les séjours, le ménage hôtelier entretient.</p>
   </section>
   <section class="wrap" style="padding-bottom:clamp(96px,14vw,180px)">
     <div class="trio">
@@ -57,8 +58,8 @@
       <div class="rv"><b>iii.</b><h3>Le service</h3><p>Annonces, voyageurs, entrée autonome, ménage et linge de standard hôtelier entre chaque séjour.</p></div>
     </div>
     <dl class="terms rv">
-      <div><dt>Honoraires</dt><dd>20 % en courte durée, 15 % en bail mobilité. Rien d’autre.</dd></div>
-      <div><dt>Délais</dt><dd>Estimation sous 24 heures, photographies sous 72 heures.</dd></div>
+      <div><dt>Estimation</dt><dd>Gratuite et sans engagement.</dd></div>
+      <div><dt>Formules</dt><dd>Courte durée ou bail mobilité.</dd></div>
       <div><dt>Condition</dt><dd>Votre bien se trouve à cinq minutes à pied d’une station de métro.</dd></div>
     </dl>
   </section>
@@ -68,8 +69,8 @@
     <div class="wrap">
       <div class="intro rv">
         <span class="caps rose">Estimation</span>
-        <h2>Une estimation, <em>en toute discrétion</em>.</h2>
-        <p>Laissez-nous vos coordonnées et le code postal de votre bien. Nous vous rappelons sous 24 heures.</p>
+        <h2>Parlons-en.</h2>
+        <p>Estimation gratuite, sans engagement.<br>Rappel sous 24 h, hors week-end et jours fériés.</p>
       </div>
       <form id="lead-form" class="rv" novalidate>
         <div class="row">
@@ -83,7 +84,6 @@
         <input type="text" name="site_web" id="f-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="fine">Vos coordonnées servent uniquement à vous rappeler et à transmettre votre demande au partenaire concerné. <a href="confidentialite">En savoir plus</a>.</p>
         <p class="okmsg" id="ok" role="status" aria-live="polite" hidden></p>
-        <a id="rdv-next" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ19p-XRw6DHfBLPKKoHdhRiLhGFMdUIKILHLs0DaoYWiAEFn2NY4NinHK8IGGSyq4xHcgd0jCD3" hidden></a>
       </form>
     </div>
   </section>

@@ -101,7 +101,7 @@ ARTICLES = [
 </ol>
 
 <h2>Nos honoraires</h2>
-<p>Chez Clefora, nous avons choisi la simplicité : <strong>20 % en courte durée, 15 % en bail mobilité, rien d’autre</strong>. Clefora fait partie de Made for You, qui loue et accueille les voyageurs, et de Capital Nettoyage, qui assure un ménage de standard hôtelier entre chaque séjour.</p>
+<p>Chez Clefora, nous avons choisi la simplicité : <strong>une estimation gratuite et sans engagement, puis des honoraires annoncés clairement au rendez-vous</strong>. Clefora fait partie de Made for You, qui loue votre bien et gère les séjours, et de Capital Nettoyage, qui assure un ménage de standard hôtelier entre chaque séjour.</p>
 <p>Pour voir ce que cela donne pour votre appartement, faites le calcul sur notre <a href="/simulateur">simulateur de revenus</a>.</p>
 """),
 
@@ -127,7 +127,7 @@ ARTICLES = [
 
 <h2>Combiner les deux</h2>
 <p>Pour une résidence principale, la combinaison est souvent la plus rentable : courte durée pendant vos absences, bail mobilité quand vous partez plusieurs mois. Il faut alors une équipe qui sache gérer les deux, et enchaîner sans temps mort.</p>
-<p>C’est ce que fait Clefora avec Made for You et Capital Nettoyage : 20 % en courte durée, 15 % en bail mobilité. Comparez les deux formules pour votre bien sur le <a href="/simulateur">simulateur</a>.</p>
+<p>C’est ce que fait Clefora avec Made for You et Capital Nettoyage : estimation gratuite, sans engagement. Comparez les deux formules pour votre bien sur le <a href="/simulateur">simulateur</a>.</p>
 """),
 ]
 
