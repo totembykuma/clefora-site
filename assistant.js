@@ -88,7 +88,7 @@
       .then(function(r){return r.json()}).then(function(d){if(!d.success)throw 0;try{localStorage.setItem("clefora_last",Date.now())}catch(_){}done()})
       .catch(function(){say("L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-nous à contact@clefora.fr.",function(){menu()})})
       .then(function(){sending=false;flow=null})}
-  function done(){say("C’est noté, "+(lead.nom||"").split(" ")[0]+". Nous vous rappelons par téléphone sous 24 h, hors week-end et jours fériés.",function(){chips([{t:"Une autre question",go:menuQ}])})}
+  function done(){say("C’est noté, "+(lead.nom||"").split(" ")[0].replace(/[&<>"']/g,"")+". Nous vous rappelons par téléphone sous 24 h, hors week-end et jours fériés.",function(){chips([{t:"Une autre question",go:menuQ}])})}
 
   /* ---------- Questions fréquentes (mots-clés) ---------- */
   var FAQ=[
