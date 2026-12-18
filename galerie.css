@@ -4,40 +4,24 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* 1. Entrée : la signature s'écrit, puis le mur des œuvres */
-.entree{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:5vh;padding:calc(9vh + 40px) 6vw 5vh;text-align:center}
+.entree{min-height:100svh;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:5vh;padding:calc(9vh + 40px) 6vw 5vh;text-align:center}
 .entree h1{line-height:0;margin:0}
 .entree .sig{width:min(520px,78vw);clip-path:inset(0 100% 0 0);animation:ecrit 2.2s cubic-bezier(.6,.1,.3,1) .3s forwards}
 @keyframes ecrit{to{clip-path:inset(0 0 0 0)}}
 .mur{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,2.4vw,36px);width:100%;max-width:1200px;opacity:0;animation:apparait 1.4s ease 2.2s forwards}
 @keyframes apparait{to{opacity:1}}
-.mur-i{flex:0 1 180px;box-shadow:0 2px 3px rgba(0,0,0,.08),0 18px 30px -16px rgba(30,20,20,.45);outline-offset:6px}
+.mur-i{flex:0 1 230px;cursor:pointer;box-shadow:0 2px 3px rgba(0,0,0,.08),0 18px 30px -16px rgba(30,20,20,.45);outline-offset:6px}
 .mur-i:focus-visible{outline:1px solid var(--wine)}
 .mur-i img{width:100%}
-.fleche{display:block;width:1px;height:46px;background:var(--ink);opacity:.5}
-.fleche:hover{opacity:1}
 
-/* 2. Une œuvre par écran, avec son cartel */
-.room{min-height:100vh;display:grid;place-items:center;padding:calc(9vh + 30px) 7vw 8vh;content-visibility:auto;contain-intrinsic-size:auto 100vh}
-.room-art{display:flex;flex-direction:column;align-items:center}
-.cmp{height:66vh;aspect-ratio:5/7;box-shadow:0 2px 4px rgba(0,0,0,.08),0 30px 60px -25px rgba(30,20,20,.45)}
-.cmp img{height:100%;width:auto}
-.sig-w{width:min(140px,32vw);margin-top:26px}
-.cartel-w{margin-top:12px;font:400 10.5px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
-.cartel-w b{display:block;margin-bottom:4px;font:italic 400 clamp(22px,2vw,28px)/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--wine)}
-
-/* 3. Gros plans */
-.details{padding:10vh 4vw 14vh}
-.det-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:24vw;gap:18px;max-width:1440px;margin:auto}
-.d{margin:0;overflow:hidden}
-.d img{width:100%;height:100%;object-fit:cover}
+.sig-w{width:min(140px,32vw)}
+.cartel-w{font:400 10.5px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.cartel-w b{display:block;font:italic 400 clamp(22px,2vw,28px)/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--wine)}
 
 @media (max-width:860px){
   .entree{gap:4vh;padding:calc(6vh + 56px) 16px 4vh}
   .mur{flex-wrap:wrap;gap:10px}
   .mur-i{flex:0 0 calc(33.3% - 7px)}
-  .room{min-height:0;padding:56px 16px}
-  .cmp{height:auto;width:100%}.cmp img{width:100%;height:auto}
-  .details{padding:60px 16px}.det-grid{grid-template-columns:1fr 1fr;grid-auto-rows:42vw;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){.entree .sig{animation:none;clip-path:none}.mur{animation:none;opacity:1}}
 

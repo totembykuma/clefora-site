@@ -1,8 +1,8 @@
 (function(){
-var rooms=[].slice.call(document.querySelectorAll('.room')),dlg=null,cur=0;
-function show(i){cur=(i+rooms.length)%rooms.length;var r=rooms[cur],im=r.querySelector('img.col');
+var rooms=[].slice.call(document.querySelectorAll('.mur-i')),dlg=null,cur=0;
+function show(i){cur=(i+rooms.length)%rooms.length;var r=rooms[cur],im=r.querySelector('img');
   dlg.querySelector('.fiche-img').src=im.src;dlg.querySelector('.fiche-img').alt=im.alt;
-  dlg.querySelector('.cartel-w').innerHTML=r.querySelector('.cartel-w').innerHTML;}
+  dlg.querySelector('.cartel-w').innerHTML=r.dataset.cartel;}
 function build(){dlg=document.createElement('dialog');dlg.className='fiche';dlg.setAttribute('aria-label','Affiche');
   dlg.innerHTML='<button class="fiche-x" type="button">Fermer</button><img class="fiche-img" alt=""><div><img class="sig-w" src="media/galerie/signature-mallebay.png" alt="" width="1200" height="448"><p class="cartel-w"></p><div class="fiche-nav"><button type="button" data-d="-1">Précédente</button><button type="button" data-d="1">Suivante</button></div></div>';
   document.body.appendChild(dlg);
