@@ -50,3 +50,22 @@ html{scroll-behavior:smooth}
 .son-lecteur[hidden]{display:none}
 .son-lecteur iframe{display:block;width:100%;height:175px;border:0}
 @media (max-width:600px){.son{right:16px;bottom:16px}.son-lecteur{right:16px;bottom:74px}}
+
+/* Fiche d'une affiche (clic sur le mur) : l'affiche en grand + sa description */
+.fiche{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--paper);color:var(--ink)}
+.fiche::backdrop{background:var(--paper)}
+.fiche[open]{display:grid;grid-template-columns:auto minmax(260px,380px);justify-content:center;align-items:center;gap:6vw;padding:6vh 6vw}
+.fiche-img{height:86vh;width:auto;max-width:56vw;object-fit:contain;box-shadow:0 2px 4px rgba(0,0,0,.08),0 30px 60px -25px rgba(30,20,20,.45)}
+.fiche .sig-w{margin:0 0 22px}
+.fiche .cartel-w{text-align:left;margin:0;font-size:11.5px;line-height:1.9}
+.fiche .cartel-w b{font-size:clamp(30px,3vw,42px);margin-bottom:14px}
+.fiche-x{position:absolute;top:18px;right:22px;background:none;border:0;font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer;padding:10px}
+.fiche-nav{display:flex;gap:28px;margin-top:36px}
+.fiche-nav button{background:none;border:0;border-bottom:1px solid var(--wine);padding:0 0 5px;font:500 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--wine);cursor:pointer}
+@media (max-width:860px){
+  .fiche[open]{grid-template-columns:1fr;align-content:start;justify-items:center;gap:22px;padding:64px 16px 40px;overflow-y:auto}
+  .fiche-img{height:auto;width:100%;max-width:none;max-height:none}
+  .fiche .cartel-w{text-align:center}.fiche .sig-w{margin:0 auto 16px}.fiche-nav{justify-content:center}
+}
+.fiche .sig-w{height:auto;display:block}
+@media (max-width:860px){.fiche-img{width:auto;max-width:100%;max-height:60vh;max-height:60dvh}.fiche[open]{gap:16px}.fiche .cartel-w b{font-size:26px;margin-bottom:8px}.fiche .sig-w{width:110px;margin-bottom:10px}}
